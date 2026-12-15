@@ -1,0 +1,26 @@
+name: Pantalla de la Dele
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/pantalla.yml', '.github/scripts/pantalla.py']
+permissions:
+  contents: write
+concurrency: pantalla-drive
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/pantalla.py
+      - name: Guardar solo si ha cambiado
+        run: |
+          git add presentacion/version.json presentacion/pantalla-exterior.pptx
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Actualizar la pantalla desde Drive"
+            git push origin HEAD:main
+          fi
