@@ -216,7 +216,7 @@ function escuela(canvas, giro, altura, avance) {
         c.font='44px "Bebas Neue", sans-serif';
         c.textAlign='center';
         c.textBaseline='middle';
-        for(const [text,x] of [['7B',211],['7E',-211]]) c.fillText(text,...punto([x,239,z]),78);
+        for(const [text,x] of [['7D',211],['7E',-211]]) c.fillText(text,...punto([x,239,z]),78);
         for(const [text,y,dir] of [['Trinquet',448,-1],['Hall',204,1]]) {
           const [u,v]=punto([0,y,z]);
           c.fillText(text,u,v,168);
@@ -243,7 +243,7 @@ function escuela(canvas, giro, altura, avance) {
       plano(104,345,roof,41,27,'#ff485a',1.6);
       linea([[104,345,roof],[145,345,roof],[145,372,roof],[104,372,roof],[104,345,roof]],null,1.8,'#a30e32');
       const [px,py]=punto([124.5,358.5,roof]);
-      // V.7B.0.021. La línea une el despacho con el enlace al plano oficial.
+      // V.7D.0.021. La línea une el despacho con el enlace al plano oficial.
       if(rotulos>0) {
         c.save();
         c.globalAlpha=rotulos;
@@ -286,7 +286,7 @@ function escuela(canvas, giro, altura, avance) {
   huecos(-104,318,0,7,4,208,false,true);
   ala(104,true);
   acceso();
-  for(const [x,y,texto] of [[-198,inicioAlas+125,'7E'],[183,inicioAlas+125,'7B']]) {
+  for(const [x,y,texto] of [[-198,inicioAlas+125,'7E'],[183,inicioAlas+125,'7D']]) {
     const [u,v]=punto([x,y,180]);
     c.fillStyle=tinta; c.lineWidth=1.2;
     c.beginPath(); c.arc(u,v,3,0,Math.PI*2); c.fill();
@@ -304,7 +304,7 @@ const motion=matchMedia('(prefers-reduced-motion: no-preference)');
 const button=tour.querySelector('.localizar');
 const label=tour.querySelector('.ubicacion');
 const vistaInicial=canvas.getAttribute('aria-label');
-const vistaPlanta='Planta 0 de la ETSIADI, con el Trinquet arriba y el Hall abajo. Desde el Hall, sigue el pasillo de la derecha del ala 7B. La delegación está a la izquierda justo después de la pasarela.';
+const vistaPlanta='Planta 0 de la ETSIADI, con el Trinquet arriba y el Hall abajo. Desde el Hall, sigue el pasillo de la derecha del ala 7D. La delegación está a la izquierda justo después de la pasarela.';
 let x=0,y=0,tx=0,ty=0,raf=0,start=0,distance=1,manual=true;
 let progress=-1;
 
