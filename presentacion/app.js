@@ -28,7 +28,7 @@
     tmp.style.cssText = "position:absolute;left:-99999px;top:0";
     document.body.appendChild(tmp);
     var prev = pptxPreview.init(tmp, { width: W, height: H, mode: "list" });
-    await prev.preview(buffer);
+    try { await prev.preview(buffer); } catch (error) { tmp.remove(); throw error; }
     var wrap = tmp.querySelector(".pptx-preview-wrapper") || tmp;
     var hojas = Array.prototype.slice.call(wrap.children).filter(function (e) { return e.offsetHeight > 0 || e.style.height; });
     if (!hojas.length) { tmp.remove(); throw new Error("sin diapositivas"); }
@@ -45,44 +45,71 @@
   }
 
   async function descargar(url) {
-    var r = await fetch(url, { cache: "no-store" });
+    var r = await fetch(url, { cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(30000) });
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.arrayBuffer();
   }
 
-  async function ultimo() {
-    var q = "'" + C.carpetaId + "' in parents and trashed=false and (name contains '.pptx' or mimeType='application/vnd.openxmlformats-officedocument.presentationml.presentation')";
-    var u = "https://www.googleapis.com/drive/v3/files?fields=files(id,name,modifiedTime,md5Checksum)&orderBy=modifiedTime%20desc&pageSize=1&supportsAllDrives=true&includeItemsFromAllDrives=true&q=" +
-      encodeURIComponent(q) + "&key=" + encodeURIComponent(C.apiKey);
-    var r = await fetch(u, { cache: "no-store" });
-    if (!r.ok) throw new Error("Drive HTTP " + r.status);
-    return (await r.json()).files[0] || null;
+  // Los commits automáticos de Actions no provocan otro despliegue de Pages.
+  const base = 'https://raw.githubusercontent.com/miguelcoxcaballero/deetsiadi.com/main/presentacion/';
+  const intranet = 'https://intranet.deetsiadi.com';
+  let canal, enDirecto = false;
+  function informar(texto) {
+    estado.textContent = texto;
+    document.title = texto + ' | DEETSIADI';
+  }
+  async function comprobar() {
+    if (ocupado || enDirecto) return;
+    ocupado = true;
+    try {
+      const url = base+'version.json?t='+Math.floor(Date.now()/60000);
+      const response = await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
+      if (!response.ok) throw Error('Sin índice');
+      const version = await response.json();
+      if (!/^[a-f0-9]{64}$/.test(version.sha256)) throw Error('Versión inválida');
+      if (version.sha256 !== actual) {
+        const buf = await descargar(base+C.respaldo+'?v='+version.sha256);
+        const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',buf));
+        if (Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==version.sha256) throw Error('Actualización en curso');
+        if (enDirecto) return;
+        await dibujar(buf);
+        actual = version.sha256;
+      }
+      informar('Drive, '+new Date(version.modified).toLocaleString('es-ES',{timeZone:'Europe/Madrid'}));
+    } catch (error) {
+      if (!actual && !enDirecto) {
+        try {
+          const buf=await descargar(C.respaldo);
+          if (enDirecto) return;
+          await dibujar(buf);
+          actual='local';
+        } catch { aviso('No se pudo cargar la presentación. Volveremos a intentarlo.'); return; }
+      }
+      if (!enDirecto) informar('Última copia disponible');
+    } finally { ocupado=false; }
   }
 
-  async function comprobar() {
-    if (ocupado) return; ocupado = true;
-    try {
-      if (C.apiKey) {
-        var f = await ultimo();
-        if (!f) { if (!actual) aviso("No hay ningún PowerPoint en la carpeta."); return; }
-        var firma = f.id + "|" + (f.md5Checksum || f.modifiedTime);
-        if (firma !== actual) {
-          var buf = await descargar("https://www.googleapis.com/drive/v3/files/" + f.id + "?alt=media&supportsAllDrives=true&key=" + encodeURIComponent(C.apiKey));
-          await dibujar(buf); actual = firma;
-          estado.textContent = f.name + " · " + new Date(f.modifiedTime).toLocaleString("es-ES");
-        }
-      } else if (!actual) {
-        await dibujar(await descargar(C.respaldo)); actual = "respaldo";
-        estado.textContent = "Copia local (sin conexión a Drive)";
+  // Solo se recibe el documento. La sesión de Google permanece en la intranet.
+  if (location.hash==='#intranet' && window.opener) {
+    canal = new MessageChannel();
+    canal.port1.onmessage = async ({data})=>{
+      if (data?.tipo==='desconectar') { enDirecto=false; comprobar(); return; }
+      if (!(data?.pptx instanceof ArrayBuffer)) return;
+      enDirecto=true;
+      try {
+        while(ocupado) await new Promise(resolve=>setTimeout(resolve,80));
+        await dibujar(data.pptx);
+        actual=data.version;
+        informar('Drive en directo');
+        canal.port1.postMessage({vista:actual});
+      } catch {
+        enDirecto=false;
+        comprobar();
       }
-    } catch (e) {
-      console.error(e);
-      if (!actual && C.apiKey) {
-        try { await dibujar(await descargar(C.respaldo)); actual = "respaldo"; estado.textContent = "Copia local (Drive no disponible)"; }
-        catch (e2) { aviso("No se pudo cargar la presentación."); }
-      }
-    } finally { ocupado = false; }
-  }
+    };
+    window.opener.postMessage('presentacion-lista',intranet,[canal.port2]);
+    setTimeout(comprobar,5000);
+  } else comprobar();
 
   document.getElementById("ant").onclick = function () { mostrar(idx - 1); };
   document.getElementById("sig").onclick = function () { mostrar(idx + 1); };
@@ -90,11 +117,20 @@
     document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   };
   addEventListener("keydown", function (e) {
+    if (e.target.closest?.('button') && e.key===' ') return;
     if (e.key === "ArrowRight" || e.key === " ") mostrar(idx + 1);
     else if (e.key === "ArrowLeft") mostrar(idx - 1);
     else if (e.key === "f") document.getElementById("pant").click();
   });
 
-  comprobar();
+  let ocultar;
+  function controles() {
+    document.body.classList.add('activo');
+    clearTimeout(ocultar);
+    ocultar=setTimeout(()=>document.body.classList.remove('activo'),2500);
+  }
+  addEventListener('pointermove',controles);
+  addEventListener('pointerdown',controles);
+  addEventListener('online',comprobar);
   setInterval(comprobar, Math.max(5, C.sondeoSeg) * 1000);
 })();
