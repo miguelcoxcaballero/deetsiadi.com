@@ -217,7 +217,7 @@ function escuela(canvas, giro, altura, avance) {
         c.font=compact?'54px Bebas, sans-serif':'44px Bebas, sans-serif';
         c.textAlign='center';
         c.textBaseline='middle';
-        for(const [text,x] of [['7B',211],['7E',-211]]) c.fillText(text,...punto([x,235,z]),78);
+        for(const [text,x] of [['7D',211],['7E',-211]]) c.fillText(text,...punto([x,235,z]),78);
         for(const [text,y,dir] of [['Trinquet',448,-1],['Hall',204,1]]) {
           const [u,v]=punto([0,y,z]);
           c.fillText(text,u,v,compact?184:168);
@@ -244,7 +244,7 @@ function escuela(canvas, giro, altura, avance) {
       plano(104,345,roof,41,27,'#ff485a',1.6);
       linea([[104,345,roof],[145,345,roof],[145,372,roof],[104,372,roof],[104,345,roof]],null,1.8,'#a30e32');
       const [px,py]=punto([124.5,358.5,roof]);
-      // V.7B.0.021. La línea une el despacho con el enlace al plano oficial.
+      // V.7D.0.021. La línea une el despacho con el enlace al plano oficial.
       if(rotulos>0) {
         c.save();
         c.globalAlpha=rotulos;
@@ -287,7 +287,7 @@ function escuela(canvas, giro, altura, avance) {
   huecos(-104,318,0,7,4,208,false,true);
   ala(104,true);
   acceso();
-  for(const [x,y,texto] of [[-198,inicioAlas+125,'7E'],[183,inicioAlas+125,'7B']]) {
+  for(const [x,y,texto] of [[-198,inicioAlas+125,'7E'],[183,inicioAlas+125,'7D']]) {
     const [u,v]=punto([x,y,180]);
     c.fillStyle=tinta; c.lineWidth=1.2;
     c.beginPath(); c.arc(u,v,3,0,Math.PI*2); c.fill();
@@ -314,7 +314,7 @@ function render(value){
  drawing.classList.toggle('routed',value>.91);
  toggleMap.setAttribute('aria-expanded',String(opened));
  toggleMap.firstChild.textContent=opened?'Ver edificio 3D ':'Ver planta 0 ';
- canvas.setAttribute('aria-label',opened?'Planta 0. Trinquet arriba y hall abajo. Desde el hall toma el pasillo derecho del ala 7B. El despacho V.7B.0.021 está a la izquierda tras la pasarela.':desc);
+ canvas.setAttribute('aria-label',opened?'Planta 0. Trinquet arriba y hall abajo. Desde el hall toma el pasillo derecho del ala 7D. El despacho V.7D.0.021 está a la izquierda tras la pasarela.':desc);
 }
 function tick(t){
  raf=0;
@@ -409,9 +409,9 @@ if(save && HTMLCanvasElement.prototype.toBlob && window.Path2D){
    ctx.lineWidth=7;ctx.lineCap='round';
    ctx.stroke(new Path2D($('#way').getAttribute('d')));
    ctx.beginPath();ctx.arc(340,617,10,0,Math.PI*2);ctx.fill();
-   ctx.font='72px Bebas, sans-serif';ctx.fillText('V.7B.0.021',640,290,280);
+   ctx.font='72px Bebas, sans-serif';ctx.fillText('V.7D.0.021',640,290,280);
    ctx.font='700 34px DM, sans-serif';ctx.fillStyle=ink;
-   ctx.fillText('7B, planta 0',640,344,280);
+   ctx.fillText('7D, planta 0',640,344,280);
    ctx.restore();
    ctx.fillStyle=ink;ctx.font='500 36px DM, sans-serif';
    ctx.fillText('Desde el hall, toma el pasillo de la derecha.',56,924,858);
