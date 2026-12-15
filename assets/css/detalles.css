@@ -791,4 +791,10 @@
 .gmap{padding-block:clamp(32px,4vw,64px)}
 .gmap-frame{margin-block:24px 16px;border:1px solid currentColor;border-radius:14px;overflow:hidden;aspect-ratio:16/9;max-height:460px;width:100%}
 .gmap-frame iframe{display:block;width:100%;height:100%;border:0}
-@media (max-width:799px){.gmap-frame{aspect-ratio:4/5;max-height:420px}}
+@media (max-width:799px){.gmap-frame{aspect-ratio:1;max-height:390px}}
+@media(min-width:800px){
+ .gmap{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:24px}
+ .gmap .micro,.gmap-frame{grid-column:1/-1}
+ .gmap .link{grid-column:2;grid-row:2;margin-bottom:4px}
+ .gmap-frame{margin-bottom:0;max-height:400px}
+}
