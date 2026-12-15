@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Presentación | DEETSIADI</title>
+<link rel="canonical" href="https://deetsiadi.com/presentacion/">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#eee;font-family:system-ui,sans-serif;overflow:hidden}
+#escena{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#lienzo{transform-origin:center center;flex:none}
+#estado{position:fixed;left:12px;bottom:10px;font-size:12px;opacity:.55;pointer-events:none}
+#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#msg[hidden]{display:none}
+#barra{position:fixed;right:12px;bottom:10px;display:flex;gap:6px;opacity:0;transition:opacity .3s}
+body:hover #barra,#barra:focus-within{opacity:.8}
+#barra button{background:#222;color:#eee;border:1px solid #444;border-radius:6px;padding:6px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="escena"><div id="lienzo"></div></div>
+<div id="msg">Cargando presentación…</div>
+<div id="estado"></div>
+<div id="barra"><button id="ant" aria-label="Anterior">◀</button><button id="sig" aria-label="Siguiente">▶</button><button id="pant" aria-label="Pantalla completa">⛶</button></div>
+<script src="vendor/pptx-preview.umd.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
