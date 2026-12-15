@@ -815,3 +815,9 @@
  .gmap-note span{font-size:24px}.gmap-note svg{width:64px}
 }
 @media(prefers-reduced-motion:reduce){.gmap-print{transition:none}}
+/* Una sola tipografía en los titulares: la palabra destacada va también en Bebas y solo cambia de color. */
+:is(h1,h2,h3) em{font-family:Bebas,Impact,sans-serif!important;font-size:1em!important;letter-spacing:inherit!important;line-height:inherit!important;transform:none!important;rotate:none!important;-webkit-text-stroke:0!important}
+.home .hero h1 em{font-size:.78em!important;top:50%!important;left:0!important}
+.home .hero h1 .line{top:101%!important;left:4%!important}
+.home .hero h1{margin-bottom:.32em!important}
+@media (max-width:799px){.home .hero h1{text-align:center}.home .hero h1 em{left:50%!important;translate:-50% 0}.home .hero h1 .line{left:50%!important;translate:-50% 0}}
