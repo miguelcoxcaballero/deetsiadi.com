@@ -17,7 +17,7 @@ jobs:
       - run: python3 .github/scripts/pantalla.py
       - name: Guardar solo si ha cambiado
         run: |
-          git add presentacion/version.json presentacion/pantalla-exterior.pptx
+          git add -A presentacion/version.json presentacion/pantalla-exterior.pptx presentacion/archivos
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

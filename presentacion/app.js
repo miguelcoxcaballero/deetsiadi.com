@@ -53,6 +53,23 @@
   // Los commits automáticos de Actions no provocan otro despliegue de Pages.
   const base = 'https://raw.githubusercontent.com/miguelcoxcaballero/deetsiadi.com/main/presentacion/';
   const intranet = 'https://intranet.deetsiadi.com';
+  // Con ?p=ID se muestra una presentación concreta. Sin él, la más reciente.
+  const elegida = new URLSearchParams(location.search).get('p');
+  const respaldo = elegida===null ? C.respaldo : 'archivos/'+elegida+'.pptx';
+  async function indice() {
+    if (elegida!==null && !/^[\w-]{10,}$/.test(elegida)) return null;
+    const url = base+(elegida===null?'version.json':'archivos/indice.json')+'?t='+Math.floor(Date.now()/60000);
+    const response = await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
+    if (!response.ok) throw Error('Sin índice');
+    const datos = await response.json();
+    return elegida===null ? datos : Object.hasOwn(datos,elegida) ? datos[elegida] : null;
+  }
+  function retirada() {
+    clearInterval(temporizador);
+    lienzo.textContent=''; slides=[]; actual=null; idx=0;
+    informar('Presentación');
+    aviso('Esta presentación todavía no está lista o se ha retirado. Aparecerá aquí en cuanto esté disponible.');
+  }
   let canal, enDirecto = false;
   function informar(texto) {
     estado.textContent = texto;
@@ -62,13 +79,12 @@
     if (ocupado || enDirecto) return;
     ocupado = true;
     try {
-      const url = base+'version.json?t='+Math.floor(Date.now()/60000);
-      const response = await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
-      if (!response.ok) throw Error('Sin índice');
-      const version = await response.json();
+      const version = await indice();
+      if (enDirecto) return;
+      if (!version) { retirada(); return; }
       if (!/^[a-f0-9]{64}$/.test(version.sha256)) throw Error('Versión inválida');
       if (version.sha256 !== actual) {
-        const buf = await descargar(base+C.respaldo+'?v='+version.sha256);
+        const buf = await descargar(base+respaldo+'?v='+version.sha256);
         const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',buf));
         if (Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==version.sha256) throw Error('Actualización en curso');
         if (enDirecto) return;
@@ -79,7 +95,7 @@
     } catch (error) {
       if (!actual && !enDirecto) {
         try {
-          const buf=await descargar(C.respaldo);
+          const buf=await descargar(respaldo);
           if (enDirecto) return;
           await dibujar(buf);
           actual='local';
