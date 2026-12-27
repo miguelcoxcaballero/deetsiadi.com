@@ -24,12 +24,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://deetsiadi.com/#delegacion","name":"DEETSIADI","alternateName":"Delegación de Estudiantes de la ETSIADI","url":"https://deetsiadi.com/","logo":"https://deetsiadi.com/assets/img/2025/12/deetsiadi.jpeg","image":"https://deetsiadi.com/assets/img/2025/12/portada-1440.jpg","email":"delegacion@etsiadi.upv.es","telephone":"+34963879189","address":{"@type":"PostalAddress","streetAddress":"Camí de Vera, s/n, edificio 7D, planta 0, V.7D.0.021","postalCode":"46022","addressLocality":"València","addressCountry":"ES"},"sameAs":["https://www.instagram.com/deetsiadi/","https://www.linkedin.com/company/deetsiadi","https://www.tiktok.com/@deetsiadi","https://www.upv.es/entidades/etsiadi/delegacion-de-alumnos/"]},{"@type":"WebSite","@id":"https://deetsiadi.com/#sitio","url":"https://deetsiadi.com/","name":"DEETSIADI","alternateName":"Delegación de Estudiantes de la ETSIADI","publisher":{"@id":"https://deetsiadi.com/#delegacion"},"inLanguage":"es"},{"@type":"CollectionPage","@id":"https://deetsiadi.com/etsiadi/#pagina","url":"https://deetsiadi.com/etsiadi/","name":"ETSIADI UPV | Horarios, exámenes, aulas y planos de Vera","description":"Encuentra aulas de los edificios 7D y 7E, horarios, fechas de exámenes, Secretaría y Delegación de Estudiantes de la ETSIADI en el campus de Vera de la UPV.","inLanguage":"es","isPartOf":{"@id":"https://deetsiadi.com/#sitio"},"publisher":{"@id":"https://deetsiadi.com/#delegacion"},"breadcrumb":{"@id":"https://deetsiadi.com/etsiadi/#migas"}},{"@type":"BreadcrumbList","@id":"https://deetsiadi.com/etsiadi/#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://deetsiadi.com/"},{"@type":"ListItem","position":2,"name":"ETSIADI","item":"https://deetsiadi.com/etsiadi/"}]}]}</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/dele.css?v=20261227b">
+<link rel="stylesheet" href="/assets/css/dele.css?v=20261227c">
 </head>
 <body id="inicio" class="inside">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="wrap top"><a class="brand" href="/"><img src="/assets/img/logo-deetsiadi.webp" width="77" height="58" alt="DEETSIADI, inicio"></a>
-<nav id="nav" aria-label="Principal"><a href="/etsiadi/" aria-current="true">Estudios</a><a href="/herramientas/">Trámites</a><a href="/actividades-2/actividades/">Actividades</a><a href="/areas/">Áreas</a><a href="/preguntas-frecuentes/">Dudas</a><a href="/contacto/">Contacto</a><a href="https://intranet.deetsiadi.com/">Intranet</a></nav>
+<nav id="nav" aria-label="Principal"><a href="/etsiadi/" aria-current="true">Estudios</a><a href="/herramientas/">Trámites</a><a href="/areas/actividades/">Actividades</a><a href="/areas/">Áreas</a><a href="/preguntas-frecuentes/">Dudas</a><a href="/contacto/">Contacto</a><a href="https://intranet.deetsiadi.com/">Intranet</a></nav>
 <button id="find" aria-label="Buscar en la web">Buscar</button><button id="menu" aria-expanded="false" aria-controls="nav">Menú</button></header>
 
 <dialog id="searchBox" aria-label="Buscar en DEETSIADI">
@@ -42,7 +42,7 @@
  <div class="actions"><a class="pill" href="/grados/">Grados</a><a class="link" href="/masteres/">Másteres</a></div></div>
  </div>
  <div class="band">
-  <div class="wrap study-index">
+  <div class="wrap study-index tres">
    <section>
     <h2>Clases</h2>
     <a class="row" href="https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/"><span><strong>Horarios y calendarios</strong><small>Elige grupo y subgrupo de prácticas</small></span></a>
@@ -55,24 +55,31 @@
     <a class="row" href="https://www.upv.es/entidades/etsiadi/localizacion-y-planos/"><span><strong>Planos por planta</strong><small>Por ejemplo, S04 está en la planta 0 del 7D</small></span></a>
     <a class="row" href="https://www.upv.es/entidades/etsiadi/talleres/"><span><strong>Taller Henry Ford</strong><small>Horario y protocolo del N04</small></span></a>
    </section>
-  </div>
- </div>
- <div class="wrap study-index">
-  <section>
-   <h2>Delegación</h2>
-   <a class="row" href="/contacto/"><span><strong>Consultas de clase</strong><small>Evaluación y problemas de grupo</small></span></a>
-   <a class="row" href="/actividades-2/taquillas/"><span><strong>Taquillas y batas</strong></span></a>
-  </section>
   <section>
    <h2>Escuela</h2>
    <a class="row" href="https://www.upv.es/entidades/etsiadi/contactar-con-secretaria/"><span><strong>Secretaría</strong><small>Matrícula y expediente</small></span></a>
    <a class="row" href="https://www.upv.es/entidades/etsiadi/encuentra-tu-practica/"><span><strong>Prácticas en empresa</strong></span></a>
    <a class="row" href="https://www.upv.es/entidades/etsiadi/tfg-tfm/"><span><strong>TFG y TFM</strong></span></a>
   </section>
+  </div>
  </div>
+<section class="plain" id="visitas" tabindex="-1" aria-labelledby="visitas-title"><div class="wrap"><h2 id="visitas-title">Puertas abiertas</h2><p class="intro">Edificio Nexus (6G), campus de Vera. Elige el itinerario 2 para conocer la ETSIADI.</p>
+<div class="sessions" hidden>
+ <div><label for="session">Visitas de 2027</label><select id="session"></select>
+ <div id="visitInfo" aria-live="polite"><strong></strong><p></p></div>
+ <div class="actions"><a class="pill" id="bookVisit">Inscripción en la UPV</a><a id="ical" class="link" download>Guardar en mi calendario</a></div>
+ <small>Para reservar plaza, inscríbete en la UPV.</small></div>
+ <div class="pass" aria-hidden="true"><div class="micro">ETSIADI &nbsp; / &nbsp; Vera</div><b></b><span></span><i>Itinerario 2</i><div class="micro">Nexus (6G)</div></div></div>
+ <p id="pastVisit" hidden>Estas visitas ya han terminado. Consulta las próximas convocatorias de la UPV.</p>
+ <div id="agenda">
+<a class="event" href="https://www.upv.es/contenidos/jpa/sesiones-presenciales-para-centros-vera/" data-dates="01-12 01-19 01-26 02-02 02-09 02-16 02-18 02-23 03-02 03-09"><time datetime="2027-01-12">12 ene 2027</time><strong>Visitas para institutos y colegios</strong><span>9:30 en Nexus</span></a>
+<a class="event" href="https://www.upv.es/contenidos/jpa/sesiones-presenciales-para-familias-vera/" data-dates="02-06 02-20 03-06 03-13 04-10"><time datetime="2027-02-06">6 feb 2027</time><strong>Jornadas para familias</strong><span>9:00 en Nexus</span></a>
+</div>
+</div></section>
 </main>
 <footer class="wrap"><p>Delegación de Estudiantes de la ETSIADI<br>Universitat Politècnica de València</p>
 <p><a href="/contacto/#ubicacion">Edificio 7D, planta 0, despacho V.7D.0.021</a><br>Camí de Vera, València</p>
 <p><a href="mailto:delegacion@etsiadi.upv.es">delegacion@etsiadi.upv.es</a><br><a href="https://www.instagram.com/deetsiadi/">Instagram</a>, <a href="/preguntas-frecuentes/">dudas frecuentes</a>, <a href="/privacidad/">privacidad</a></p></footer>
-<script defer src="/assets/publica.js?v=20261227a"></script>
+<script defer src="/assets/publica.js?v=20261227c"></script>
+<script defer src="/assets/agenda.js?v=20261227a"></script>
 </body></html>

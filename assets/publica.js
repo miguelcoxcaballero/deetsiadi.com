@@ -12,14 +12,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 document.addEventListener('click',e=>{if(!menu.contains(e.target))showMenu(false)});
 document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))showMenu(false)});
 matchMedia('(min-width:961px)').addEventListener('change',()=>showMenu(false));
-const generalInquiry='/areas/unipersonales/?consulta=2';
+const generalInquiry='/contacto/';
 const directory=[
- ['Taquillas','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donar donación recogida llave candado taquilla recoger renovar solicitar pido pedir solicitud llaves','taquilla'],
+ ['Taquillas','/areas/infraestructuras/#taquillas','infraestructuras contrato formulario alquiler batas bata donar donación recogida llave candado taquilla recoger renovar solicitar pido pedir solicitud llaves','taquilla'],
  ['Evaluación curricular','/herramientas/evaluacion-curricular/','simulador calculadora calcular media ponderada compensar notas bloque curricular exc requisitos currículum curriculum','curriculum'],
  ['Becas','/herramientas/buscador-de-becas-y-ayudas/','buscador oportunidades beca ayudas mec ministerio gva generalitat convocatoria pedir pido solicitar solicitud','beca'],
  ['Horarios','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo subgrupo prácticas clases horario clase upv','horario'],
  ['Exámenes','https://www.upv.es/entidades/etsiadi/horarios-de-examenes/','horarios examen upv fechas','examen'],
- ['Actividades','/actividades-2/actividades/','planes eventos agenda cine truc insta calendario torneo cineforum instagram','vida'],
+ ['Actividades','/areas/actividades/','planes eventos agenda cine truc insta calendario torneo cineforum instagram taller talleres proponer horchatada pimpon smash calabazas politazas','vida'],
  ['Estudios ETSIADI','/etsiadi/','escuela edificios horarios estudios campus'],
  ['Mapa de aulas','https://www.upv.es/entidades/etsiadi/localizacion-de-aulas/','aula donde encontrar edificio ocupación S02 S04 7d 7e escuela etsiadi localización'],
  ['Planos de la Escuela','https://www.upv.es/entidades/etsiadi/localizacion-y-planos/','planta edificio 7d 7e etsiadi'],
@@ -29,16 +29,15 @@ const directory=[
  ['Prácticas en empresa','https://www.upv.es/entidades/etsiadi/encuentra-tu-practica/','empresas prácticas externas'],
  ['TFG y TFM','https://www.upv.es/entidades/etsiadi/tfg-tfm/','trabajo fin grado fin máster proyecto defensa'],
  ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización ubicación mapa donde despacho dirección 7d llegar mail está encontrar encontraros delegación estudiantes deetsiadi oficina visitaros llamar','contacto'],
- ['Deportes y Trofeo UPV','/actividades-2/deportes/','selección pruebas equipos fútbol baloncesto voleibol'],
+ ['Deportes y Trofeo UPV','/areas/deportes/','selección pruebas prueba equipos competir deporte fútbol baloncesto voleibol frontenis squash tenis pádel ajedrez atletismo'],
  ['Equipo 2025/26','/equipo-nuevo/','delegados coordinadores archivo'],
  ['Áreas de la Dele','/areas/','equipo contactar participar'],
- ["Área de Académicas", "/areas/academicas/", "pedir solicitar revisar reclamar suspenso examen revision nota profesor incidencia guía docente notas Revisar un examen"],
+ ["Área de Académicas", "/areas/academicas/", "mistral mistrales parte honestidad académica plagio queja docencia asignatura revisar reclamar examen nota profesor incidencia guía docente"],
  ["Área de Infraestructuras", "/areas/infraestructuras/", "aula aulas avería va falla abre instalaciones roto averiada atasca funciona llave devolución devolver llaves rota perdido perder batas taquillas taquilla Pedir una taquilla"],
- ["Área de Actividades", "/areas/actividades/", "evento taller inscripciones cine torneo fiesta proponer plan Proponer un plan"],
- ["Área de Deportes", "/areas/deportes/", "competir equipos entrenamiento partido deporte prueba selección Jugar con la Escuela"],
- ["Área de Comunicaciones", "/areas/comunicaciones/", "cartel redes instagram difundir publicar aviso comunicación Difundir un evento"],
- ["Área de Política Universitaria", "/areas/politica/", "junta propuestas representante comisión gobierno política Llevar una propuesta a la Junta"],
- ["Área de Unipersonales", "/areas/unipersonales/", "participar unirme equipo colaborar secretaría delegado apuntar apuntarme colaborar ayudar participar ayudaros mano entrar venir coordinación Unirme a la Dele"],
+ ["Área de Comunicaciones", "/areas/comunicaciones/", "cartel cartelería redes instagram tiktok difundir publicar aviso comunicación"],
+ ["Área de Política Universitaria", "/areas/politica/", "congresos sectorial sectoriales aerraiti becas junta representación política"],
+ ["Unipersonales", "/areas/unipersonales/", "delegado vicedelegado secretaria secretario delegación"],
+ ["Colaborar con la Dele", "/contacto/", "participar unirme unirse colaborar colaborador apuntar apuntarme ayudar ayudaros entrar"],
  ['Grados y notas de corte','/grados/','grado comparar plazas créditos estudios acceso'],
  ['Ingeniería Aeroespacial','/grados/ingenieria-aeroespacial/','gia grado aero',null,'grados/gia.webp'],
  ['Ingeniería en Diseño Industrial y Desarrollo de Productos','/grados/diseno-industrial-desarrollo-productos/','gididp grado',null,'grados/gididp.webp'],
@@ -58,10 +57,8 @@ const directory=[
    ['muime','Movilidad eléctrica','ingeniería']
  ].map(([code,title,terms])=>['Máster en '+title,'https://www.upv.es/estudios/master/'+code+'/',code+' '+terms,null,'masteres/'+code+'.webp']),
  ['Trámites y herramientas','/herramientas/','gestiones documentos'],
- ['Vida universitaria','/actividades-2/','campus servicios'],
- ['Consulta general',generalInquiry,'otra duda escribir preguntar preguntanos','contacto'],
  ['Preguntas frecuentes','/preguntas-frecuentes/','dudas faq incidencias problemas'],
- ['Puertas abiertas','/actividades-2/actividades/#visitas','upv visita instituto familia familias centros itinerario jornadas'],
+ ['Puertas abiertas','/etsiadi/#visitas','upv visita instituto familia familias centros itinerario jornadas'],
  ['Comparar dos grados','/grados/?comparar=giel,gieia','comparador'],
  ['Intranet' ,'https://intranet.deetsiadi.com/','acceso login'],
  ['Privacidad','/privacidad/','datos personales']
@@ -175,10 +172,10 @@ function academicInquiry(q){
  if(/\bcorte\b/.test(q))return;
  const issue=/\b(incidencias?|problemas?)\b/.test(q);
  if(issue&&/\b(clase|profesor|profesora|docente)\b/.test(q)){
-   return {name:'Incidencia en clase',url:'/areas/academicas/?consulta=2'};
+   return {name:'Problema con una asignatura',url:'/areas/academicas/?consulta=1'};
  }
  if(/\b(examen|examenes|notas?|calificacion)\b/.test(q)&&/\b(revisar|revision|reclamar|reclamacion|no me cuadra|no me sale)\b/.test(q)){
-   return {name:'Revisión de examen',url:'/areas/academicas/?consulta=1'};
+   return {name:'Área de Académicas',url:'/areas/academicas/'};
  }
 }
 function lockerInquiry(q){
@@ -193,7 +190,7 @@ function lockerInquiry(q){
  }
  if(/\b(devolver|devolucion)\b/.test(q))return;
  if(/\b(recogida|recoger|recojo|recogen|recogemos)\b/.test(q)){
-   return {url:'/actividades-2/taquillas/#recogida',name:'Recogida de llaves',art:'taquilla'};
+   return {url:'/areas/infraestructuras/#taquillas',name:'Recogida de llaves',art:'taquilla'};
  }
  if(!/\btaquillas?\b/.test(q))return;
  if(/\b(formulario|plazos?|disponibilidad|quedan|libres?|cuando se (piden|solicitan))\b/.test(q)){
@@ -201,7 +198,7 @@ function lockerInquiry(q){
    return {url:base+'1',name,art:'taquilla'};
  }
  if(/\b(pedir|pido|piden|solicitar|solicitan|conseguir|consigo|alquilar|alquilo|reservar|reservo)\b/.test(q)){
-   return {url:'/actividades-2/taquillas/',name:'Cómo pedir una taquilla',art:'taquilla'};
+   return {url:'/areas/infraestructuras/#taquillas',name:'Cómo pedir una taquilla',art:'taquilla'};
  }
 }
 function filter(){
@@ -229,8 +226,8 @@ function filter(){
    const {name,url}=row;
    const link=document.createElement('a');
    const showMap=url==='/contacto/'&&locationQuery&&found.length&&!initial;
-   const coats=url==='/actividades-2/taquillas/'&&words.some(t=>t==='bata'||t==='batas');
-   const title=!found.length?'Pregúntanos':showMap?'Cómo llegar a la Dele':coats?'Taquillas y batas':name;
+   const coats=url==='/areas/infraestructuras/#taquillas'&&words.some(t=>t==='bata'||t==='batas');
+   const title=!found.length?'Pregúntanos':showMap?'Cómo llegar a la Dele':coats?'Batas':name;
    const caption=resultTitle(title,initial||found.length<2?[]:words);
    if(initial&&row.art==='curriculum'){
      const prefix=document.createElement('span');
@@ -238,7 +235,7 @@ function filter(){
      prefix.textContent='Evaluación ';
      caption.replaceChildren(prefix,'Curricular');
    }
-   link.href=showMap?'/contacto/#ubicacion':url;
+   link.href=showMap?'/contacto/#ubicacion':coats?'/areas/infraestructuras/#batas':url;
    link.append(caption);
    return link;
  }));
@@ -429,7 +426,7 @@ if(location.pathname==='/equipo-nuevo/'){
 
 
 if(location.pathname==='/'){
- const oldLinks={"equipo": "areas/", "areas": "areas/", "vida": "actividades-2/actividades/", "dudas": "preguntas-frecuentes/", "herramientas": "herramientas/", "contacto": "contacto/", "masters": "masteres/", "academicas": "areas/academicas/", "infraestructuras": "areas/infraestructuras/", "actividades": "areas/actividades/", "deportes": "areas/deportes/", "comunicaciones": "areas/comunicaciones/", "politica": "areas/politica/", "unipersonales": "areas/unipersonales/"};
+ const oldLinks={"equipo": "areas/", "areas": "areas/", "vida": "areas/actividades/", "dudas": "preguntas-frecuentes/", "herramientas": "herramientas/", "contacto": "contacto/", "masters": "masteres/", "academicas": "areas/academicas/", "infraestructuras": "areas/infraestructuras/", "actividades": "areas/actividades/", "deportes": "areas/deportes/", "comunicaciones": "areas/comunicaciones/", "politica": "areas/politica/", "unipersonales": "areas/unipersonales/"};
  const destination=oldLinks[location.hash.slice(1)];if(typeof destination==='string')location.replace('/'+destination);
 }
 
