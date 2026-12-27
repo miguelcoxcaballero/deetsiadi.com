@@ -1,43 +1,4 @@
 (() => {
- const sheets = document.querySelectorAll('[data-sheet]');
- const subjects = document.querySelectorAll('.kinds a');
- const destination = document.querySelector('.focus-link');
- function display(item) {
-   for (const link of subjects) link.classList.toggle('chosen',link === item);
-   for (const art of sheets) art.hidden = art.dataset.sheet !== item.dataset.key;
-   const action = new URL(item.href);
-   action.searchParams.set('consulta','1');
-   destination.href = action.href;
-   destination.querySelector('span').textContent = item.dataset.task;
- }
- if (destination) {
-   // Al cruzar otras filas camino del cartel, conservar la consulta elegida.
-   const list=document.querySelector('.kinds');
-   let lastX, pending;
-   function cancelPreview(){
-     clearTimeout(pending);
-     lastX=undefined;
-   }
-   list.addEventListener('pointerleave',cancelPreview);
-   list.addEventListener('pointermove',event=>{
-     if(event.pointerType!=='mouse'||!destination.offsetWidth)return;
-     const item=event.target.closest('a');
-     const headingRight=event.clientX>lastX;
-     lastX=event.clientX;
-     clearTimeout(pending);
-     if(!item||item.classList.contains('chosen'))return;
-     if(headingRight)pending=setTimeout(()=>display(item),150);
-     else display(item);
-   });
-   for(const item of subjects){
-     item.addEventListener('focus',()=>{
-       cancelPreview();
-       display(item);
-     });
-   }
-   display(subjects[0]);
-   return;
- }
  const dialog = document.querySelector('#letter');
  if (!dialog?.showModal) return;
  const trigger = document.querySelector('#compose');
@@ -89,7 +50,7 @@
    if(dialog.open)return;
    viewport?.removeEventListener('resize',fitLetter);
    viewport?.removeEventListener('scroll',fitLetter);
-   actionLabel.textContent=resume()?' Retomar borrador':defaultLabel;
+   actionLabel.textContent=resume()?'Retomar borrador':defaultLabel;
    opener.focus({preventScroll:true});
  });
  function restore(){

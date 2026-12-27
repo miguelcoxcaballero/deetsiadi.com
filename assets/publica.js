@@ -1,31 +1,17 @@
 (() => {
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const root=document.documentElement;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const theme=$('#theme'),menu=$('#menu'),nav=$('#nav');
-function updateTheme(){
- const light=root.dataset.theme==='light';
- const label=light?'Cambiar al modo oscuro':'Cambiar al modo claro';
- theme.setAttribute('aria-label',label);
- theme.title=label;
- $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
-}
-theme.onclick=()=>{
- root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
- try{localStorage.setItem('deetsiadi-a1',root.dataset.theme)}catch{}
- updateTheme();
-};
-updateTheme();
+const menu=$('#menu'),nav=$('#nav');
 function showMenu(open){
  nav.classList.toggle('open',open);
  menu.setAttribute('aria-expanded',String(open));
- menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+ menu.textContent=open?'Cerrar':'Menú';
 }
 menu.onclick=()=>showMenu(!nav.classList.contains('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){showMenu(false);menu.focus()}});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))showMenu(false)});
 document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))showMenu(false)});
-matchMedia('(min-width:1060px)').addEventListener('change',()=>showMenu(false));
+matchMedia('(min-width:961px)').addEventListener('change',()=>showMenu(false));
 const generalInquiry='/areas/unipersonales/?consulta=2';
 const directory=[
  ['Taquillas','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donar donación recogida llave candado taquilla recoger renovar solicitar pido pedir solicitud llaves','taquilla'],
@@ -81,13 +67,12 @@ const directory=[
  ['Privacidad','/privacidad/','datos personales']
 ];
 const modal=$('#searchBox'),query=$('#query'),results=$('#results');
-modal.querySelector('button').textContent='Cerrar';
-modal.prepend($('#find svg').cloneNode(true));
 function addClearButton(input,id,refresh){
  const button=document.createElement('button');
  button.id=id;
  button.type='button';
  button.hidden=true;
+ button.textContent='Borrar';
  button.setAttribute('aria-label','Borrar búsqueda');
  input.after(button);
  button.addEventListener('mousedown',e=>e.preventDefault());
@@ -104,16 +89,6 @@ const stop=new Set('a al algo con cual cuando como de del el en es esta estan ha
 function tokenize(q){return clean(q).split(/[^a-z0-9]+/).filter(w=>w&&!stop.has(w))}
 const catalog=directory.map(([name,url,keywords,art,badge])=>({name,url,art,badge,title:clean(name),tokens:tokenize(name+' '+keywords)}));
 const shortcuts=['taquilla','curriculum','horario','examen','beca','vida','contacto'].map(art=>catalog.find(row=>row.art===art));
-// Mantener el dibujo de cada destino al pasar de accesos rápidos a resultados.
-function illustration({art,url,badge}){
- if(badge)return '/assets/'+badge;
- if(art)return '/assets/oficina/'+art+'.svg';
- if(url.startsWith('/areas/'))return '/assets/mascotas/'+(url.split('/')[2]||'general')+'.webp';
- const section=url.split('/')[1];
- const file=({grados:'grados',masteres:'masteres',herramientas:'tramites','preguntas-frecuentes':'dudas',
-  'actividades-2':url.includes('/deportes/')?'deporte':'vida','equipo-nuevo':'contacto',privacidad:'tramites'})[section];
- return '/assets/oficina/'+(file||'estudios')+'.svg';
-}
 function near(a,b){
  if(a.length<5||Math.abs(a.length-b.length)>1)return false;
  let i=0;
@@ -264,17 +239,7 @@ function filter(){
      caption.replaceChildren(prefix,'Curricular');
    }
    link.href=showMap?'/contacto/#ubicacion':url;
-   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
-   const use=document.createElementNS(icon.namespaceURI,'use');
-   icon.setAttribute('class','icon');
-   icon.setAttribute('aria-hidden','true');
-   use.setAttribute('href',link.origin===location.origin?'#i-right':'#i-ext');
-   icon.append(use);
-   const drawing=new Image(36,36);
-   drawing.alt='';
-   drawing.loading='lazy';
-   drawing.src=illustration(row);
-   link.append(drawing,caption,icon);
+   link.append(caption);
    return link;
  }));
  results.scrollTop=0;
@@ -361,7 +326,6 @@ const courseFilter=$('#filter');
 if(courseFilter){
  const rows=all('.discipline');
  const bar=$('.degree-filter');
- bar.prepend($('#find svg').cloneNode(true));
  courseFilter.placeholder=bar.querySelector('label').textContent;
  const entries=rows.map(row=>{
    const item=catalog.find(entry=>entry.url===row.getAttribute('href'));

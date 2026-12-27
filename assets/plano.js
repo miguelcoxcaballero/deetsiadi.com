@@ -187,13 +187,13 @@ function escuela(canvas, giro, altura, avance) {
         pared(145,y+24,z,0,3,alto,'#b5d5e9',.8);
       }
     }
-    for(const x of [-271,104]){
+    function basamento(x) {
       pared(x,frente,0,167,0,z,luz,1.4);
       pared(x+167,frente,0,0,fondoHall,z,sombra);
       for(const h of [12,24]) linea([[x,frente,h],[x+167,frente,h]],null,.65,'#93b7cc');
     }
+    basamento(-271);
     for(const x of [-221,-190,-159]) pared(x,frente,22,3,0,13,'#386680');
-    for(const y of [30,39,48]) pared(271,y,13,0,7,10,'#749dbb');
     pared(-104,18,0,208,0,z,'#39698d');
     for(let i=0;cenital<1 && i<7;i++) {
       const x=-104+29.714*i;
@@ -201,7 +201,13 @@ function escuela(canvas, giro, altura, avance) {
       linea([[x+16,18,0],[x+16,18,28]],null,.85,luz);
     }
     for(const h of [8,25,32]) linea([[-104,18,h],[104,18,h]],null,1,sombra);
-    for(let i=0;i<9;i++) plano(-104,-19+i*4,i*.8,208,4,luz,.75);
+    // El muro derecho tapa el fondo del porche. Solo los dos primeros
+    // peldaños salen de la fachada y se dibujan delante.
+    const peldano=i=>plano(-104,frente-8+i*4,i*.8,208,i===9?3:4,luz,.75);
+    for(let i=2;i<10;i++) peldano(i);
+    basamento(104);
+    for(const y of [30,39,48]) pared(271,y,13,0,7,10,'#749dbb');
+    peldano(0);peldano(1);
     plano(-271,frente,z,167,fondoHall,'#e1f4ff');
     plano(104,frente,z,167,fondoHall,'#e1f4ff');
     plano(-104,18,z,208,63,'#f9fdff');
@@ -214,7 +220,7 @@ function escuela(canvas, giro, altura, avance) {
         c.globalAlpha=rotulos;
         c.fillStyle=tinta;
         const compact=canvas.clientWidth<440;
-        c.font=compact?'54px Bebas, sans-serif':'44px Bebas, sans-serif';
+        c.font='condensed 700 '+(compact?54:40)+'px Archivo, sans-serif';
         c.textAlign='center';
         c.textBaseline='middle';
         for(const [text,x] of [['7D',211],['7E',-211]]) c.fillText(text,...punto([x,235,z]),78);
@@ -292,7 +298,7 @@ function escuela(canvas, giro, altura, avance) {
     c.fillStyle=tinta; c.lineWidth=1.2;
     c.beginPath(); c.arc(u,v,3,0,Math.PI*2); c.fill();
     c.beginPath(); c.moveTo(u,v); c.lineTo(u,v-54); c.lineTo(u+14,v-64); c.stroke();
-    c.font='bold 23px monospace'; c.lineWidth=6; c.strokeStyle='#d9f0fc';
+    c.font='700 23px Archivo, sans-serif'; c.lineWidth=6; c.strokeStyle='#d9f0fc';
     c.strokeText(texto,u+18,v-59); c.fillText(texto,u+18,v-59); c.strokeStyle=tinta;
   }
 }
@@ -370,9 +376,9 @@ motion.addEventListener('change',()=>{if(!motion.matches)follow();else seek(targ
 if(contact||location.hash==='#ubicacion'){forced=1;target=1;render(1)}else{render(0);follow()}
 window.addEventListener('hashchange',()=>{if(location.hash==='#ubicacion')setMap(true)});
 // El texto del lienzo no se actualiza al terminar de cargar la fuente.
-if(!document.fonts.check('44px Bebas')){
- document.fonts.load('44px Bebas').then(()=>{
-   if(progress>.68)escuela(canvas,0,0,progress);
+if(!document.fonts.check('700 40px Archivo')){
+ document.fonts.load('700 40px Archivo').then(()=>{
+   escuela(canvas,0,0,progress);
  }).catch(()=>{}); // El plano sigue disponible con la fuente de sistema.
 }
 const save=$('#saveMap');
@@ -380,44 +386,37 @@ if(save && HTMLCanvasElement.prototype.toBlob && window.Path2D){
  save.hidden=false;
  save.onclick=async()=>{
    // En Contacto algunas fuentes solo se usan al exportar.
-   await Promise.allSettled(['76px Bebas','82px Yellowtail','700 28px DM','500 36px DM'].map(font=>document.fonts.load(font)));
+   const marca=new Image();
+   marca.src='/assets/img/logo-deetsiadi.webp';
+   await Promise.allSettled([document.fonts.load('700 28px Archivo'),marca.decode()]);
    const image=document.createElement('canvas'),plan=document.createElement('canvas');
    image.width=1455;image.height=1668;
    plan.width=1455;plan.height=1050;
    escuela(plan,0,0,1);
    const ctx=image.getContext('2d');
-   ctx.fillStyle='#fff3e0';ctx.fillRect(0,0,image.width,image.height);
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,image.width,image.height);
    ctx.scale(1.5,1.5);
-   const ink='#202031',red='#ad0b30';
-   ctx.save();
-   ctx.translate(56,41);
-   ctx.scale(1.25,1.25);
-   ctx.lineWidth=5;ctx.lineCap='round';ctx.strokeStyle=ink;
-   ctx.stroke(new Path2D($('#i-logo path').getAttribute('d')));
-   ctx.restore();
-   ctx.fillStyle=ink;ctx.font='700 31px DM, sans-serif';
-   ctx.fillText('DEETSIADI',144,73,230);
-   ctx.textAlign='right';ctx.fillText('UPV  /  Campus de Vera',914,73,485);
+   const ink='#0b0f14';
+   if(marca.naturalWidth)ctx.drawImage(marca,56,34,96,72);
+   ctx.fillStyle=ink;ctx.font='500 28px Archivo, sans-serif';
+   ctx.textAlign='right';ctx.fillText('UPV, campus de Vera',914,80,485);
    ctx.textAlign='left';
-   ctx.font='76px Bebas, sans-serif';ctx.fillText('Del hall a',56,174,320);
-   const nameX=72+Math.min(320,ctx.measureText('Del hall a').width);
-   ctx.font='82px Yellowtail, cursive';ctx.fillStyle=red;
-   ctx.fillText('la Dele',nameX,174,340);
+   ctx.font='extra-condensed 800 84px Archivo, sans-serif';ctx.fillText('DEL HALL A LA DELE',56,196,858);
    ctx.save();ctx.translate(0,186);
    ctx.drawImage(plan,0,0,970,700);
    ctx.strokeStyle=ctx.fillStyle='#ad0b30';
    ctx.lineWidth=7;ctx.lineCap='round';
    ctx.stroke(new Path2D($('#way').getAttribute('d')));
    ctx.beginPath();ctx.arc(340,617,10,0,Math.PI*2);ctx.fill();
-   ctx.font='72px Bebas, sans-serif';ctx.fillText('V.7D.0.021',640,290,280);
-   ctx.font='700 34px DM, sans-serif';ctx.fillStyle=ink;
+   ctx.font='condensed 700 60px Archivo, sans-serif';ctx.fillText('V.7D.0.021',640,290,280);
+   ctx.font='700 32px Archivo, sans-serif';ctx.fillStyle=ink;
    ctx.fillText('7D, planta 0',640,344,280);
    ctx.restore();
-   ctx.fillStyle=ink;ctx.font='500 36px DM, sans-serif';
+   ctx.fillStyle=ink;ctx.font='500 34px Archivo, sans-serif';
    ctx.fillText('Desde el hall, toma el pasillo de la derecha.',56,924,858);
    ctx.fillText('Cruza la pasarela y mira a la izquierda.',56,975,858);
-   ctx.fillStyle='#c9bfb1';ctx.fillRect(56,1012,858,2);
-   ctx.font='700 31px DM, sans-serif';ctx.fillStyle=ink;
+   ctx.fillStyle=ink;ctx.fillRect(56,1012,858,2);
+   ctx.font='700 30px Archivo, sans-serif';ctx.fillStyle=ink;
    ctx.fillText('deetsiadi.com/contacto/',56,1072,520);
    ctx.textAlign='right';ctx.fillText('963 879 189',914,1072,300);
    image.toBlob(blob=>{
