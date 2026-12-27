@@ -307,6 +307,7 @@ function escuela(canvas, giro, altura, avance) {
 const $=s=>document.querySelector(s);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const canvas=$('#school'),drawing=$('.drawing'),pin=$('#pin'),toggleMap=$('#togglemap');
+const tramo=drawing.parentElement;
 const desc=canvas.getAttribute('aria-label');
 const contact=location.pathname.startsWith('/contacto');
 let progress=-1,forced=null,target=0,raf=0,previous=0;
@@ -336,9 +337,11 @@ function seek(value){
 }
 function follow(){
  if(forced!==null||motion.matches||document.activeElement===pin)return;
- const r=canvas.getBoundingClientRect();
- const center=r.top+r.height/2;
- seek(clamp((innerHeight*.56-center)/(innerHeight*.27)));
+ // El dibujo está fijo dentro de un tramo más alto. Se abre según lo recorrido
+ // y termina antes del final, así el plano con la Dele siempre se llega a ver.
+ const zona=tramo.getBoundingClientRect(),margen=parseFloat(getComputedStyle(tramo).paddingTop)||0;
+ const largo=zona.height-drawing.offsetHeight-2*margen;
+ if(largo>0)seek(clamp(((drawing.getBoundingClientRect().top-zona.top-margen)/largo-.06)/.68));
 }
 function setMap(open){forced=open?1:0;seek(forced)}
 toggleMap.onclick=()=>{
